@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Price Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/StockMarketPrediction/StockMarketPrediction/app/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="/StockMarketPrediction/StockMarketPrediction/app/static/images/stock-chart.svg" alt="Stock Price Predictor" class="logo-icon"/>
+                    <h1>Stock Price Predictor</h1>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search stocks..." class="search-input">
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="#dashboard" class="nav-link active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="#prediction" class="nav-link"><i class="fas fa-magic"></i> Prediction</a></li>
+                    <li><a href="#analysis" class="nav-link"><i class="fas fa-chart-bar"></i> Analysis</a></li>
+                    <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                    <div class="notification-dropdown">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button class="mark-all-read">Mark all as read</button>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <i class="fas fa-chart-line"></i>
+                                <div class="notification-content">
+                                    <p>New market trend detected</p>
+                                    <span class="notification-time">2 mins ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <div class="notification-content">
+                                    <p>Price alert: AAPL above $150</p>
+                                    <span class="notification-time">15 mins ago</span>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="notification-content">
+                                    <p>Prediction completed successfully</p>
+                                    <span class="notification-time">1 hour ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="user-profile">
+                    <img src="/StockMarketPrediction/StockMarketPrediction/app/static/images/user-avatar.svg" alt="User Avatar" class="user-avatar">
+                    <span class="user-name">John Doe</span>
+                    <div class="profile-dropdown">
+                        <div class="profile-header">
+                            <img src="/StockMarketPrediction/StockMarketPrediction/app/static/images/user-avatar.svg" alt="User Avatar">
+                            <div class="profile-info">
+                                <h3>John Doe</h3>
+                                <p>Premium Member</p>
+                            </div>
+                        </div>
+                        <ul class="profile-menu">
+                            <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
+                            <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><a href="#"><i class="fas fa-chart-line"></i> My Predictions</a></li>
+                            <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="dashboard" id="dashboard">
+                <div class="card input-card">
+                    <h2><img src="/StockMarketPrediction/StockMarketPrediction/app/static/images/market-analysis.svg" alt="Price Inputs" class="card-icon"/> Price Inputs</h2>
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label for="high" title="The highest price the stock reached during the trading day">
+                                <i class="fas fa-arrow-up"></i> High Price
+                            </label>
+                            <input type="number" id="high" step="0.01" required title="Enter the highest price the stock reached today">
+                        </div>
+                        <div class="input-field">
+                            <label for="low" title="The lowest price the stock reached during the trading day">
+                                <i class="fas fa-arrow-down"></i> Low Price
+                            </label>
+                            <input type="number" id="low" step="0.01" required title="Enter the lowest price the stock reached today">
+                        </div>
+                        <div class="input-field">
+                            <label for="open" title="The price at which the stock started trading at market open">
+                                <i class="fas fa-door-open"></i> Open Price
+                            </label>
+                            <input type="number" id="open" step="0.01" required title="Enter the price at which the stock opened today">
+                        </div>
+                        <div class="input-field">
+                            <label for="volume" title="The total number of shares traded during the day">
+                                <i class="fas fa-chart-bar"></i> Volume
+                            </label>
+                            <input type="number" id="volume" required title="Enter the total number of shares traded today">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card technical-card">
+                    <h2><img src="/StockMarketPrediction/StockMarketPrediction/app/static/images/stock-chart.svg" alt="Technical Indicators" class="card-icon"/> Technical Indicators</h2>
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label for="ma50" title="50 Day MA">
+                                <i class="fas fa-chart-line"></i> 50 Day MA
+                            </label>
+                            <input type="number" id="ma50" step="0.01" required title="Enter the 50-day moving average price">
+                        </div>
+                        <div class="input-field">
+                            <label for="ma200" title="200 Day MA">
+                                <i class="fas fa-chart-line"></i> 200 Day MA
+                            </label>
+                            <input type="number" id="ma200" step="0.01" required title="Enter the 200-day moving average price">
+                        </div>
+                        <div class="input-field">
+                            <label for="daily_return" title="The percentage change in price from previous day's close">
+                                <i class="fas fa-percentage"></i> Daily Return
+                            </label>
+                            <input type="number" id="daily_return" step="0.01" required title="The percentage return calculated from previous day's closing price">
+                        </div>
+                        <div class="input-field">
+                            <label for="daily_range" title="The absolute difference between today's high and low prices">
+                                <i class="fas fa-ruler-horizontal"></i> Daily Range
+                            </label>
+                            <input type="number" id="daily_range" step="0.01" required title="The price range for today (High - Low)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card historical-card">
+                    <h2><i class="fas fa-history"></i> Historical Data</h2>
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label for="daily_range_pct" title="The daily range expressed as a percentage of the opening price">
+                                <i class="fas fa-percent"></i> Daily Range %
+                            </label>
+                            <input type="number" id="daily_range_pct" step="0.01" required title="Daily range as a percentage of opening price">
+                        </div>
+                        <div class="input-field">
+                            <label for="close_lag_1" title="The stock's closing price from yesterday">
+                                <i class="fas fa-calendar-day"></i> Previous Close (1 Day)
+                            </label>
+                            <input type="number" id="close_lag_1" step="0.01" required title="Enter yesterday's closing price">
+                        </div>
+                        <div class="input-field">
+                            <label for="close_lag_2" title="The stock's closing price from 2 days ago">
+                                <i class="fas fa-calendar-day"></i> Previous Close (2 Days)
+                            </label>
+                            <input type="number" id="close_lag_2" step="0.01" required title="Enter the closing price from 2 days ago">
+                        </div>
+                        <div class="input-field">
+                            <label for="close_lag_3" title="The stock's closing price from 3 days ago">
+                                <i class="fas fa-calendar-day"></i> Previous Close (3 Days)
+                            </label>
+                            <input type="number" id="close_lag_3" step="0.01" required title="Enter the closing price from 3 days ago">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card additional-card">
+                    <h2><i class="fas fa-plus-circle"></i> Additional Data</h2>
+                    <div class="input-group">
+                        <div class="input-field">
+                            <label for="close_lag_4" title="The stock's closing price from 4 days ago">
+                                <i class="fas fa-calendar-day"></i> Previous Close (4 Days)
+                            </label>
+                            <input type="number" id="close_lag_4" step="0.01" required title="Enter the closing price from 4 days ago">
+                        </div>
+                        <div class="input-field">
+                            <label for="close_lag_5" title="The stock's closing price from 5 days ago">
+                                <i class="fas fa-calendar-day"></i> Previous Close (5 Days)
+                            </label>
+                            <input type="number" id="close_lag_5" step="0.01" required title="Enter the closing price from 5 days ago">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button onclick="loadDemoData()" class="btn btn-secondary btn-block">
+                    <i class="fas fa-vial"></i> Load Demo Data
+                </button>
+                <button onclick="predictPrice()" class="btn btn-primary btn-block">
+                    <i class="fas fa-magic"></i> Predict Price
+                </button>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2><i class="fas fa-chart-pie"></i> Prediction Result</h2>
+                <div class="prediction-result" id="predictionResult"></div>
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="prediction-details">
+                    <div class="detail-item">
+                        <div class="detail-value" id="confidenceScore">95%</div>
+                        <div class="detail-label">Confidence Score</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value" id="priceChange">+2.5%</div>
+                        <div class="detail-label">Price Change</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value" id="volatility">Medium</div>
+                        <div class="detail-label">Volatility</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value" id="rsi">65</div>
+                        <div class="detail-label">RSI</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-value" id="macd">0.25</div>
+                        <div class="detail-label">MACD</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="creator-section container" id="about">
+        <h2>Project Creators</h2>
+        <div class="creator-showcase">
+            <div class="creator-card">
+                <div class="sample-image">
+                    <img src="/StockMarketPrediction/StockMarketPrediction/app/static/images/stock-analysis.svg" alt="Stock Analysis Sample">
+                </div>
+                <div class="creator-info">
+                    <strong>John Doe</strong>
+                    <span>PRN: 12345678 | DIV: A</span>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="creator-card">
+                <div class="sample-image">
+                    <img src="/StockMarketPrediction/StockMarketPrediction/app/static/images/market-trends.svg" alt="Market Trends Sample">
+                </div>
+                <div class="creator-info">
+                    <strong>Jane Smith</strong>
+                    <span>PRN: 87654321 | DIV: B</span>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="creator-card">
+                <div class="sample-image">
+                    <img src="/StockMarketPrediction/StockMarketPrediction/app/static/images/data-viz.svg" alt="Data Visualization Sample">
+                </div>
+                <div class="creator-info">
+                    <strong>Alex Johnson</strong>
+                    <span>PRN: 45678912 | DIV: A</span>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function loadDemoData() {
+            // Base price with realistic volatility
+            const basePrice = 150.75;
+            const volatility = 0.02; // 2% daily volatility
+            
+            // Generate historical closing prices with trend and volatility
+            const trend = (Math.random() - 0.5) * 0.001; // Small random trend
+            const closePrices = Array.from({length: 5}, (_, i) => {
+                const dayOffset = 5 - i;
+                const trendComponent = basePrice * (1 + trend * dayOffset);
+                const randomComponent = trendComponent * (1 + (Math.random() - 0.5) * volatility);
+                return randomComponent.toFixed(2);
+            });
+            
+            // Calculate realistic daily high/low based on historical volatility
+            const todayOpen = basePrice * (1 + (Math.random() - 0.5) * volatility);
+            const dailyVolatility = volatility * Math.random();
+            const todayHigh = todayOpen * (1 + dailyVolatility);
+            const todayLow = todayOpen * (1 - dailyVolatility);
+            
+            // Set current day's prices
+            document.getElementById("high").value = todayHigh.toFixed(2);
+            document.getElementById("low").value = todayLow.toFixed(2);
+            document.getElementById("open").value = todayOpen.toFixed(2);
+            
+            // Generate realistic volume with some variation
+            const baseVolume = 1250000;
+            const volumeVariation = Math.random() * 0.3 + 0.85; // 85% to 115% of base volume
+            document.getElementById("volume").value = Math.round(baseVolume * volumeVariation);
+            
+            // Calculate moving averages based on historical trend
+            const ma50 = (parseFloat(closePrices[0]) + basePrice) / 2;
+            const ma200 = basePrice * (1 + (Math.random() - 0.5) * 0.01); // Slight variation from base
+            document.getElementById("ma50").value = ma50.toFixed(2);
+            document.getElementById("ma200").value = ma200.toFixed(2);
+            
+            // Calculate realistic daily return and ranges
+            const lastClose = parseFloat(closePrices[0]);
+            const dailyReturn = ((todayHigh + todayLow) / 2 - lastClose) / lastClose;
+            const dailyRange = todayHigh - todayLow;
+            const dailyRangePct = (dailyRange / todayOpen) * 100;
+            
+            document.getElementById("daily_return").value = dailyReturn.toFixed(3);
+            document.getElementById("daily_range").value = dailyRange.toFixed(2);
+            document.getElementById("daily_range_pct").value = dailyRangePct.toFixed(2);
+            
+            // Set historical closing prices
+            for(let i = 1; i <= 5; i++) {
+                document.getElementById(`close_lag_${i}`).value = closePrices[i-1];
+            }
+        }
+
+        async function predictPrice() {
+            const resultSection = document.getElementById('resultSection');
+            resultSection.style.display = 'block';
+            
+            // Show loading state
+            const predictionResult = document.getElementById('predictionResult');
+            predictionResult.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Predicting...';
+            
+            const inputData = {
+                High: parseFloat(document.getElementById("high").value),
+                Low: parseFloat(document.getElementById("low").value),
+                Open: parseFloat(document.getElementById("open").value),
+                Volume: parseFloat(document.getElementById("volume").value),
+                Year: new Date().getFullYear(),
+                Month: new Date().getMonth() + 1,
+                Day: new Date().getDate(),
+                DayOfWeek: new Date().getDay(),
+                "50_MA": parseFloat(document.getElementById("ma50").value),
+                "200_MA": parseFloat(document.getElementById("ma200").value),
+                Daily_Return: parseFloat(document.getElementById("daily_return").value),
+                Daily_Range: parseFloat(document.getElementById("daily_range").value),
+                Daily_Range_Pct: parseFloat(document.getElementById("daily_range_pct").value),
+                Close_Lag_1: parseFloat(document.getElementById("close_lag_1").value),
+                Close_Lag_2: parseFloat(document.getElementById("close_lag_2").value),
+                Close_Lag_3: parseFloat(document.getElementById("close_lag_3").value),
+                Close_Lag_4: parseFloat(document.getElementById("close_lag_4").value),
+                Close_Lag_5: parseFloat(document.getElementById("close_lag_5").value),
+            };
+
+            try {
+                const response = await fetch("http://127.0.0.1:5000/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(inputData)
+                });
+
+                const result = await response.json();
+                predictionResult.innerHTML = `<i class="fas fa-dollar-sign"></i> ${result.predicted_price.toFixed(2)}`;
+                
+                // Create historical data for the chart
+                const historicalData = [
+                    { date: new Date(new Date().setDate(new Date().getDate() - 5)), price: inputData.Close_Lag_5 },
+                    { date: new Date(new Date().setDate(new Date().getDate() - 4)), price: inputData.Close_Lag_4 },
+                    { date: new Date(new Date().setDate(new Date().getDate() - 3)), price: inputData.Close_Lag_3 },
+                    { date: new Date(new Date().setDate(new Date().getDate() - 2)), price: inputData.Close_Lag_2 },
+                    { date: new Date(new Date().setDate(new Date().getDate() - 1)), price: inputData.Close_Lag_1 },
+                    { date: new Date(), price: result.predicted_price }
+                ];
+                
+                // Update the chart with historical data
+                updateChart(historicalData);
+
+                // Update additional prediction details
+                const priceChange = ((result.predicted_price - inputData.Close_Lag_1) / inputData.Close_Lag_1 * 100).toFixed(2);
+                document.getElementById("priceChange").textContent = `${priceChange > 0 ? '+' : ''}${priceChange}%`;
+                document.getElementById("priceChange").style.color = priceChange > 0 ? '#10b981' : '#ef4444';
+
+                const volatility = inputData.Daily_Range_Pct;
+                let volatilityText = 'Low';
+                if (volatility > 2) volatilityText = 'Medium';
+                if (volatility > 4) volatilityText = 'High';
+                document.getElementById("volatility").textContent = volatilityText;
+
+                // Calculate and update RSI
+                const rsi = calculateRSI(historicalData);
+                document.getElementById("rsi").textContent = rsi.toFixed(2);
+
+                // Calculate and update MACD
+                const macd = calculateMACD(historicalData);
+                document.getElementById("macd").textContent = macd.toFixed(2);
+
+            } catch (error) {
+                console.error('Prediction error:', error);
+                predictionResult.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: Unable to fetch prediction`;
+            }
+        }
+
+        function calculateRSI(data) {
+            // Simple RSI calculation
+            let gains = 0;
+            let losses = 0;
+            for (let i = 1; i < data.length; i++) {
+                const change = data[i].price - data[i-1].price;
+                if (change >= 0) gains += change;
+                else losses -= change;
+            }
+            const avgGain = gains / (data.length - 1);
+            const avgLoss = losses / (data.length - 1);
+            const rs = avgGain / avgLoss;
+            return 100 - (100 / (1 + rs));
+        }
+
+        function calculateMACD(data) {
+            // Simple MACD calculation
+            const ema12 = calculateEMA(data, 12);
+            const ema26 = calculateEMA(data, 26);
+            return ema12 - ema26;
+        }
+
+        function calculateEMA(data, period) {
+            const multiplier = 2 / (period + 1);
+            let ema = data[0].price;
+            for (let i = 1; i < data.length; i++) {
+                ema = (data[i].price - ema) * multiplier + ema;
+            }
+            return ema;
+        }
+
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            navToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                    navLinks.classList.remove('active');
+                }
+            });
+
+            // Update active nav link on scroll
+            const sections = document.querySelectorAll('section, .dashboard, .result-section, .creator-section');
+            const navItems = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= sectionTop - 60) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href').slice(1) === current) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Close mobile menu after clicking a link
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="/StockMarketPrediction/StockMarketPrediction/app/static/js/charts.js"></script>
+</body>
+</html>
